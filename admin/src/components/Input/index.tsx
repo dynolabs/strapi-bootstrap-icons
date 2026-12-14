@@ -97,6 +97,7 @@ const Input = forwardRef<HTMLInputElement, TProps>((props, forwardedRef) => {
             </Box>
             <IconGrid
               icons={icons}
+              selectable
               selected={currentValue}
               onSelect={handleSelect}
               emptyLabel={formatMessage({

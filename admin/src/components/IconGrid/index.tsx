@@ -34,9 +34,20 @@ type IconGridProps = {
   selected?: string;
   emptyLabel: string;
   onSelect?: (icon: string) => void;
+  /** Accessible name for a tile; defaults to the icon name */
+  selectLabel?: (icon: string) => string;
+  /** Set when tiles toggle a selection (picker); leave out for plain actions */
+  selectable?: boolean;
 };
 
-const IconGrid = ({ icons, selected, emptyLabel, onSelect }: IconGridProps) => {
+const IconGrid = ({
+  icons,
+  selected,
+  emptyLabel,
+  onSelect,
+  selectLabel,
+  selectable = false,
+}: IconGridProps) => {
   if (icons.length === 0) {
     return (
       <Box padding={6}>
@@ -52,8 +63,8 @@ const IconGrid = ({ icons, selected, emptyLabel, onSelect }: IconGridProps) => {
           key={icon}
           type="button"
           title={icon}
-          aria-label={icon}
-          aria-pressed={onSelect ? icon === selected : undefined}
+          aria-label={selectLabel ? selectLabel(icon) : icon}
+          aria-pressed={onSelect && selectable ? icon === selected : undefined}
           $selected={icon === selected}
           onClick={onSelect ? () => onSelect(icon) : undefined}
         >

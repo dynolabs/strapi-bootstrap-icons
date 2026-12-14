@@ -1,7 +1,7 @@
 import { useMemo, useState, type ChangeEvent } from 'react';
 import { useIntl } from 'react-intl';
 import { Box, Searchbar } from '@strapi/design-system';
-import { Layouts, Page } from '@strapi/strapi/admin';
+import { Layouts, Page, useClipboard, useNotification } from '@strapi/strapi/admin';
 
 import IconGrid from '../../components/IconGrid';
 import getTrad from '../../utils/getTrad';
@@ -10,6 +10,29 @@ import { filterIcons, iconNames } from '../../utils/icons';
 const HomePage = () => {
   const { formatMessage } = useIntl();
   const [searchQuery, setSearchQuery] = useState('');
+  const { copy } = useClipboard();
+  const { toggleNotification } = useNotification();
+
+  const handleCopy = async (icon: string) => {
+    const copied = await copy(icon);
+    toggleNotification(
+      copied
+        ? {
+            type: 'success',
+            message: formatMessage(
+              { id: getTrad('notification.copied'), defaultMessage: 'Copied "{icon}" to the clipboard' },
+              { icon }
+            ),
+          }
+        : {
+            type: 'warning',
+            message: formatMessage(
+              { id: getTrad('notification.copyFailed'), defaultMessage: 'Could not copy "{icon}"' },
+              { icon }
+            ),
+          }
+    );
+  };
 
   const icons = useMemo(() => filterIcons(searchQuery), [searchQuery]);
 
@@ -44,6 +67,13 @@ const HomePage = () => {
           </Box>
           <IconGrid
             icons={icons}
+            onSelect={handleCopy}
+            selectLabel={(icon) =>
+              formatMessage(
+                { id: getTrad('icon.copy'), defaultMessage: 'Copy "{icon}"' },
+                { icon }
+              )
+            }
             emptyLabel={formatMessage({
               id: getTrad('search.empty'),
               defaultMessage: 'No icons match your search',
