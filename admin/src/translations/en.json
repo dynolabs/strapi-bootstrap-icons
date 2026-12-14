@@ -16,5 +16,8 @@
   "search.placeholder": "Search icons",
   "search.clear": "Clear search",
   "search.empty": "No icons match your search",
-  "total.icons": "Total {total} icons"
+  "total.icons": "Total {total} icons",
+  "icon.copy": "Copy \"{icon}\"",
+  "notification.copied": "Copied \"{icon}\" to the clipboard",
+  "notification.copyFailed": "Could not copy \"{icon}\""
 }
