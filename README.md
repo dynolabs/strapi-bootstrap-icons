@@ -17,6 +17,13 @@
 
 Strapi Bootstrap Icons Plugin is a custom plugin for Strapi that allows to use [Bootstrap Icons](https://icons.getbootstrap.com/) for your content.
 
+## ✅ Compatibility
+
+| Plugin version | Strapi version | Node.js |
+| -------------- | -------------- | ------- |
+| 2.x            | 5.x            | 18 – 26 (Strapi 5.66 itself needs 22.19+) |
+| 1.x            | 4.x            | 16 – 20 |
+
 ## ⚙️ Installation
 
 To install the Strapi Bootstrap Icons, simply run one of the following command:
@@ -45,9 +52,16 @@ Now you can define the field attributes. `Bootstrap Icon` field allows you to se
 
 Now You can create new records via the Admin panel with selecting your preferred bootstrap icons.
 
+The icon name (for example `alarm`) is what gets stored. It is converted to the selected response format only in public API responses (REST, GraphQL and custom routes), including icons inside components, dynamic zones and populated relations. The admin panel and server-side code that runs outside a request (for example `strapi.documents(...)` in a cron job) always see the stored icon name; use `strapi.plugin('strapi-bootstrap-icons').service('service').formatIcon(name, format)` there if you need the converted value.
+
 ![strapi bootstrap icons](./screenshot/screenshot-3.png)
 
 ![strapi bootstrap icons](./screenshot/screenshot-4.png)
+
+## ⬆️ Upgrading from 1.x (Strapi 4)
+
+- Version 2 requires Strapi 5.
+- Values are only converted for public API requests. In 1.x they were converted for every query whose result had no `updatedBy` (which also included server-side queries).
 
 ## 🖥️ Demo
 

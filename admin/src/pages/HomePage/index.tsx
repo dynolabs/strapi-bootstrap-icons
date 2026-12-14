@@ -1,98 +1,57 @@
-/*
- *
- * HomePage
- *
- */
+import { useMemo, useState, type ChangeEvent } from 'react';
+import { useIntl } from 'react-intl';
+import { Box, Searchbar } from '@strapi/design-system';
+import { Layouts, Page } from '@strapi/strapi/admin';
 
-import React, { useMemo, useState } from "react";
-import {
-  Layout,
-  HeaderLayout,
-  ContentLayout,
-  Flex,
-  IconButton,
-  Tooltip,
-  SearchForm,
-  Searchbar,
-  Typography
-} from "@strapi/design-system";
-import { useIntl } from "react-intl";
-import pluginId from "../../pluginId";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import iconList from "bootstrap-icons/font/bootstrap-icons.json";
-import getTrad from "../../utils/getTrad";
+import IconGrid from '../../components/IconGrid';
+import getTrad from '../../utils/getTrad';
+import { filterIcons, iconNames } from '../../utils/icons';
 
 const HomePage = () => {
   const { formatMessage } = useIntl();
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const icons = useMemo(() => filterIcons(searchQuery), [searchQuery]);
 
-  const totalIcons = useMemo(() => Object.keys(iconList).length, [iconList]);
-
-  const filteredIconList = useMemo(
-    () =>
-      Object.keys(iconList).filter((item) => {
-        return item.includes(searchQuery.toLowerCase());
-      }),
-    [iconList, searchQuery]
-  );
-
-  const title = formatMessage({
-    id: getTrad("plugin.name"),
-    defaultMessage: "Content Types Builder",
-  });
+  const title = formatMessage({ id: getTrad('plugin.name'), defaultMessage: 'Bootstrap Icons' });
 
   return (
-    <Layout
-      background="neutral0"
-      hasRadius={true}
-      shadow="filterShadow"
-      padding={8}
-      style={{ marginTop: "10px" }}
-    >
-      <HeaderLayout
+    <Page.Main>
+      <Page.Title>{title}</Page.Title>
+      <Layouts.Header
         title={title}
-        as="h2"
         subtitle={formatMessage(
-          {
-            id: getTrad("total.icons"),
-            defaultMessage: "Total {total} icons",
-          },
-          {
-            total: totalIcons,
-          }
+          { id: getTrad('total.icons'), defaultMessage: 'Total {total} icons' },
+          { total: iconNames.length }
         )}
       />
-
-      <ContentLayout>
-        <Flex gap={2} style={{ marginBottom: "20px" }}>
-          <SearchForm>
+      <Layouts.Content>
+        <Box background="neutral0" hasRadius shadow="filterShadow" padding={6}>
+          <Box paddingBottom={4}>
             <Searchbar
-              name="searchbar"
-              onClear={() => setSearchQuery("")}
+              name="bootstrap-icon-search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value)}
+              onClear={() => setSearchQuery('')}
+              clearLabel={formatMessage({ id: getTrad('search.clear'), defaultMessage: 'Clear search' })}
               placeholder={formatMessage({
-                id: getTrad("search.placeholder"),
-                defaultMessage: "Search icons",
+                id: getTrad('search.placeholder'),
+                defaultMessage: 'Search icons',
               })}
-            />
-          </SearchForm>
-        </Flex>
-        <Flex background="neutral100" gap={2} wrap="wrap">
-          {filteredIconList.map((item) => (
-            <Tooltip description={item}>
-              <IconButton
-                aria-label="Edit"
-                style={{ width: "inherit", height: "inherit" }}
-              >
-                <Typography className={`icon bi-${item}`} style={{ fontSize: 24 }}></Typography>
-              </IconButton>
-            </Tooltip>
-          ))}
-        </Flex>
-      </ContentLayout>
-    </Layout>
+            >
+              {formatMessage({ id: getTrad('search.placeholder'), defaultMessage: 'Search icons' })}
+            </Searchbar>
+          </Box>
+          <IconGrid
+            icons={icons}
+            emptyLabel={formatMessage({
+              id: getTrad('search.empty'),
+              defaultMessage: 'No icons match your search',
+            })}
+          />
+        </Box>
+      </Layouts.Content>
+    </Page.Main>
   );
 };
 
