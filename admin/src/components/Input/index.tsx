@@ -1,204 +1,123 @@
-import { useMemo, useRef, useState } from "react";
-import { useIntl, MessageDescriptor } from "react-intl";
-import {
-  Box,
-  Field,
-  FieldAction,
-  FieldError,
-  FieldHint,
-  FieldInput,
-  FieldLabel,
-  Stack,
-  Flex,
-  ModalLayout,
-  ModalHeader,
-  Typography,
-  ModalBody,
-  ModalFooter,
-  Button,
-  SearchForm,
-  Searchbar,
-  Tooltip,
-  IconButton,
-} from "@strapi/design-system";
-import { Cross } from "@strapi/icons";
-import styled from "styled-components";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import iconList from "bootstrap-icons/font/bootstrap-icons.json";
-import getTrad from "../../utils/getTrad";
+import { forwardRef, useMemo, useState, type ChangeEvent } from 'react';
+import { useIntl } from 'react-intl';
+import { Box, Button, Field, Modal, Searchbar, TextInput } from '@strapi/design-system';
+import { Cross } from '@strapi/icons';
+import type { FieldValue, InputProps } from '@strapi/strapi/admin';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
-interface IInputProps {
-  attribute?: any;
-  disabled?: string;
-  error?: string;
-  labelAction?: any;
-  name: string;
-  required?: boolean;
-  value: string;
-  description?: MessageDescriptor | null;
-  intlLabel: MessageDescriptor | null;
-  placeholder?: MessageDescriptor | null;
-  onChange?: any;
-}
+import IconGrid from '../IconGrid';
+import getTrad from '../../utils/getTrad';
+import { filterIcons } from '../../utils/icons';
 
-const BootstrapFieldInput = styled(FieldInput)`
-  &:hover {
-    cursor: pointer;
-  }
-`;
+type TProps = InputProps & FieldValue;
 
-export const FieldActionWrapper = styled(FieldAction)`
-  svg {
-    height: 1rem;
-    width: 1rem;
-    path {
-      fill: ${({ theme }) => theme.colors.neutral400};
-    }
-  }
+const Input = forwardRef<HTMLInputElement, TProps>((props, forwardedRef) => {
+  const { disabled = false, error, hint, label, labelAction, name, placeholder, required, value, onChange } =
+    props;
 
-  svg:hover {
-    path {
-      fill: ${({ theme }) => theme.colors.primary600};
-    }
-  }
-`;
-
-const Input = ({
-  attribute,
-  description,
-  placeholder,
-  disabled,
-  error,
-  intlLabel,
-  labelAction,
-  name,
-  required,
-  value,
-  onChange,
-}: IInputProps) => {
   const { formatMessage } = useIntl();
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredIconList = useMemo(
-    () =>
-      Object.keys(iconList).filter((item) => {
-        return item.includes(searchQuery.toLowerCase());
-      }),
-    [iconList, searchQuery]
-  );
+  const currentValue = typeof value === 'string' ? value : '';
+  const icons = useMemo(() => filterIcons(searchQuery), [searchQuery]);
 
-  const toggleModal = () => {
-    setIsModalVisible((prev) => !prev);
+  const setValue = (icon: string | null) => {
+    onChange({ target: { name, value: icon, type: 'text' } } as unknown as ChangeEvent<HTMLInputElement>);
   };
 
-  const handleChange = (icon?: string) => {
-    onChange({ target: { value: icon, name } });
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open);
+    if (!open) setSearchQuery('');
   };
 
-  const handleClickIcon = (icon?: string) => {
-    handleChange(icon);
-    toggleModal();
+  const handleSelect = (icon: string) => {
+    setValue(icon);
+    handleOpenChange(false);
   };
 
   return (
-    <Box>
-      <Field
-        id={name}
-        name={name}
-        hint={description && formatMessage(description)}
-        error={error}
-      >
-        <Stack spacing={1}>
-          <Flex>
-            <FieldLabel>{intlLabel && formatMessage(intlLabel)}</FieldLabel>
-          </Flex>
-          <BootstrapFieldInput
-            onChange={onChange}
-            labelAction={labelAction}
-            placeholder={placeholder}
-            readOnly={true}
-            onClick={toggleModal}
-            required
-            value={value}
-            require={required}
-            disabled={disabled}
-            startAction={
-              <FieldActionWrapper onClick={toggleModal}>
-                <Typography className={`bi bi-${value}`}></Typography>
-              </FieldActionWrapper>
+    <Field.Root name={name} id={name} error={error} hint={hint} required={required}>
+      <Field.Label action={labelAction}>{label}</Field.Label>
+      <Modal.Root open={isOpen} onOpenChange={handleOpenChange}>
+        <TextInput
+          ref={forwardedRef}
+          readOnly
+          disabled={disabled}
+          value={currentValue}
+          placeholder={
+            placeholder ??
+            formatMessage({ id: getTrad('form.placeholder'), defaultMessage: 'Select an icon' })
+          }
+          onClick={() => !disabled && handleOpenChange(true)}
+          onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+            if (!disabled && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault();
+              handleOpenChange(true);
             }
-            endAction={
-              <FieldActionWrapper onClick={() => handleChange("")}>
+          }}
+          style={{ cursor: disabled ? 'not-allowed' : 'pointer' }}
+          startAction={
+            currentValue ? (
+              <i className={`bi bi-${currentValue}`} aria-hidden style={{ fontSize: '1.6rem' }} />
+            ) : undefined
+          }
+          endAction={
+            currentValue && !disabled ? (
+              <Field.Action
+                label={formatMessage({ id: getTrad('form.clear'), defaultMessage: 'Clear icon' })}
+                onClick={() => setValue(null)}
+              >
                 <Cross />
-              </FieldActionWrapper>
-            }
-          />
-          <FieldHint />
-          <FieldError />
-        </Stack>
-      </Field>
-      {isModalVisible && (
-        <ModalLayout onClose={toggleModal} labelledBy="title">
-          <ModalHeader>
-            <Typography
-              fontWeight="bold"
-              textColor="neutral800"
-              as="h2"
-              id="title"
-            >
-              {formatMessage({
-                id: getTrad("modal.title"),
-                defaultMessage: "Select a icon",
-              })}
-            </Typography>
-          </ModalHeader>
-          <ModalBody style={{ minHeight: "400px" }}>
-            <Flex gap={2} style={{ marginBottom: "20px" }}>
-              <SearchForm>
-                <Searchbar
-                  name="searchbar"
-                  onClear={() => setSearchQuery("")}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={formatMessage({
-                    id: getTrad("search.placeholder"),
-                    defaultMessage: "Search icons",
-                  })}
-                />
-              </SearchForm>
-            </Flex>
-            <Flex gap={2} wrap="wrap">
-              {filteredIconList.map((item) => (
-                <Tooltip description={item}>
-                  <IconButton
-                    aria-label="Edit"
-                    style={{ width: "inherit", height: "inherit" }}
-                    onClick={() => handleClickIcon(item)}
-                  >
-                    <Typography
-                      className={`icon bi-${item}`}
-                      style={{ fontSize: 24 }}
-                    ></Typography>
-                  </IconButton>
-                </Tooltip>
-              ))}
-            </Flex>
-          </ModalBody>
-          <ModalFooter
-            startActions={
-              <Button onClick={toggleModal} variant="tertiary">
-                {formatMessage({
-                  id: getTrad("model.cancel"),
-                  defaultMessage: "Cancel",
+              </Field.Action>
+            ) : undefined
+          }
+        />
+        <Modal.Content>
+          <Modal.Header>
+            <Modal.Title>
+              {formatMessage({ id: getTrad('modal.title'), defaultMessage: 'Select an icon' })}
+            </Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <Box paddingBottom={4}>
+              <Searchbar
+                name="bootstrap-icon-search"
+                value={searchQuery}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value)}
+                onClear={() => setSearchQuery('')}
+                clearLabel={formatMessage({ id: getTrad('search.clear'), defaultMessage: 'Clear search' })}
+                placeholder={formatMessage({
+                  id: getTrad('search.placeholder'),
+                  defaultMessage: 'Search icons',
                 })}
+              >
+                {formatMessage({ id: getTrad('search.placeholder'), defaultMessage: 'Search icons' })}
+              </Searchbar>
+            </Box>
+            <IconGrid
+              icons={icons}
+              selected={currentValue}
+              onSelect={handleSelect}
+              emptyLabel={formatMessage({
+                id: getTrad('search.empty'),
+                defaultMessage: 'No icons match your search',
+              })}
+            />
+          </Modal.Body>
+          <Modal.Footer>
+            <Modal.Close>
+              <Button variant="tertiary">
+                {formatMessage({ id: getTrad('modal.cancel'), defaultMessage: 'Cancel' })}
               </Button>
-            }
-          />
-        </ModalLayout>
-      )}
-    </Box>
+            </Modal.Close>
+          </Modal.Footer>
+        </Modal.Content>
+      </Modal.Root>
+      <Field.Hint />
+      <Field.Error />
+    </Field.Root>
   );
-};
+});
 
 export default Input;
