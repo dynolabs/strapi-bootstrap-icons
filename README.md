@@ -1,5 +1,5 @@
 <p align="center">
-     <img src="./screenshot/strapi-bootstrap-icons.png" alt="Bootstrap Icons" width="100">
+     <img src="https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/strapi-bootstrap-icons.png" alt="Bootstrap Icons" width="100">
 </p>
 
 <h1 align="center">
@@ -40,7 +40,7 @@ yarn add strapi-bootstrap-icons
 
 After installation you will find the `Bootstrap Icon` at the custom fields section of the content-type builder.
 
-![strapi bootstrap icons](./screenshot/screenshot-1.png)
+![strapi bootstrap icons](https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/screenshot-1.png)
 
 Now you can define the field attributes. `Bootstrap Icon` field allows you to select a response type for the field value in 3 formats.
 
@@ -48,15 +48,15 @@ Now you can define the field attributes. `Bootstrap Icon` field allows you to se
 - SVG
 - CSS Class
 
-![strapi bootstrap icons](./screenshot/screenshot-2.png)
+![strapi bootstrap icons](https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/screenshot-2.png)
 
 Now You can create new records via the Admin panel with selecting your preferred bootstrap icons.
 
 The icon name (for example `alarm`) is what gets stored. It is converted to the selected response format only in public API responses (REST, GraphQL and custom routes), including icons inside components, dynamic zones and populated relations. The admin panel and server-side code that runs outside a request (for example `strapi.documents(...)` in a cron job) always see the stored icon name; use `strapi.plugin('strapi-bootstrap-icons').service('service').formatIcon(name, format)` there if you need the converted value.
 
-![strapi bootstrap icons](./screenshot/screenshot-3.png)
+![strapi bootstrap icons](https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/screenshot-3.png)
 
-![strapi bootstrap icons](./screenshot/screenshot-4.png)
+![strapi bootstrap icons](https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/screenshot-4.png)
 
 ## ⬆️ Upgrading from 1.0.x (Strapi 4)
 
@@ -65,7 +65,7 @@ The icon name (for example `alarm`) is what gets stored. It is converted to the 
 
 ## 🖥️ Demo
 
-![strapi bootstrap icons demo](./screenshot/demo.gif)
+![strapi bootstrap icons demo](https://raw.githubusercontent.com/dovespire/strapi-bootstrap-icons/main/screenshot/demo.gif)
 
 ## 👍 Contribute
 
@@ -76,4 +76,4 @@ If you want to say **Thank You** and/or support the active development of `Strap
 
 ## 🧾 License
 
-This plugin is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more information.
+This plugin is licensed under the MIT License. See the [LICENSE](https://github.com/dovespire/strapi-bootstrap-icons/blob/main/LICENSE) file for more information.
