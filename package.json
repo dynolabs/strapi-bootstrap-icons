@@ -11,14 +11,14 @@
     "icon",
     "svg"
   ],
-  "homepage": "https://github.com/dynolabs/strapi-bootstrap-icons",
-  "readme": "https://github.com/dynolabs/strapi-bootstrap-icons#readme",
+  "homepage": "https://github.com/dovespire/strapi-bootstrap-icons",
+  "readme": "https://github.com/dovespire/strapi-bootstrap-icons#readme",
   "bugs": {
-    "url": "https://github.com/dynolabs/strapi-bootstrap-icons/issues",
+    "url": "https://github.com/dovespire/strapi-bootstrap-icons/issues",
     "email": "dulajdeshans@gmail.com"
   },
   "repository": {
-    "url": "https://github.com/dynolabs/strapi-bootstrap-icons",
+    "url": "https://github.com/dovespire/strapi-bootstrap-icons",
     "type": "git",
     "directory": "."
   },
