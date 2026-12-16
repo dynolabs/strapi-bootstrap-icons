@@ -71,7 +71,7 @@ The icon name (for example `alarm`) is what gets stored. It is converted to the 
 
 If you want to say **Thank You** and/or support the active development of `Strapi Boostrap Icons`:
 
-1. Add a [GitHub Star](https://github.com/dynolabs/strapi-bootstrap-icons/stargazers) to the project.
+1. Add a [GitHub Star](https://github.com/dovespire/strapi-bootstrap-icons/stargazers) to the project.
 2. Support the project by donating a [cup of coffee](https://buymeacoff.ee/dulajdeshan).
 
 ## 🧾 License
