@@ -1,5 +1,5 @@
 <p align="center">
-     <img src="https://getbootstrap.com/docs/5.2/assets/brand/bootstrap-logo-shadow.png" alt="Bootstrap Icons" width="100">
+     <img src="./screenshot/strapi-bootstrap-icons.png" alt="Bootstrap Icons" width="100">
 </p>
 
 <h1 align="center">
