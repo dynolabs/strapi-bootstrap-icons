@@ -21,8 +21,8 @@ Strapi Bootstrap Icons Plugin is a custom plugin for Strapi that allows to use [
 
 | Plugin version | Strapi version | Node.js |
 | -------------- | -------------- | ------- |
-| 2.x            | 5.x            | 18 – 26 (Strapi 5.66 itself needs 22.19+) |
-| 1.x            | 4.x            | 16 – 20 |
+| 1.1.0 or later | 5.x (5.15.1+)  | 18 – 26 (Strapi 5.66 itself needs 22.19+) |
+| 1.0.x          | 4.x            | 16 – 20 |
 
 ## ⚙️ Installation
 
@@ -58,10 +58,10 @@ The icon name (for example `alarm`) is what gets stored. It is converted to the 
 
 ![strapi bootstrap icons](./screenshot/screenshot-4.png)
 
-## ⬆️ Upgrading from 1.x (Strapi 4)
+## ⬆️ Upgrading from 1.0.x (Strapi 4)
 
-- Version 2 requires Strapi 5.
-- Values are only converted for public API requests. In 1.x they were converted for every query whose result had no `updatedBy` (which also included server-side queries).
+- Version 1.1.0 and later require Strapi 5. On Strapi 4, stay on 1.0.x: `npm install strapi-bootstrap-icons@1.0.4`.
+- Values are only converted for public API requests. In 1.0.x they were converted for every query whose result had no `updatedBy` (which also included server-side queries).
 
 ## 🖥️ Demo
 
